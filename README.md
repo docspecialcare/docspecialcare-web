@@ -1,5 +1,7 @@
 # DocSpecialCare web
 
+[![CI](https://github.com/docspecialcare/docspecialcare-web/actions/workflows/ci.yml/badge.svg)](https://github.com/docspecialcare/docspecialcare-web/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-testnet-0f766e.svg)](https://docspecialcare-web.vercel.app) [![Stellar Wave](https://img.shields.io/badge/Drips-Stellar%20Wave-6b21a8.svg)](https://www.drips.network/wave/stellar)
+
 The web app for DocSpecialCare: one care pathway from a general physician to a specialist, lab tests and the pharmacy, with payments escrowed by a Soroban smart contract on Stellar and medical records end-to-end encrypted in the browser.
 
 - **Patients** book a physician by time slot and pay in XLM or USDC into escrow. They use referrals to book specialists, pay for lab tests and prescriptions, and decide who can open each record.
@@ -18,6 +20,14 @@ Part of [github.com/docspecialcare](https://github.com/docspecialcare):
 **Live demo (testnet):** https://docspecialcare-web.vercel.app. Pick a demo persona, or connect Freighter on testnet.
 
 > Testnet prototype. Not audited, not for real medical use.
+
+## Screenshots
+
+| Patient dashboard | Encrypted record, verified against Stellar |
+| --- | --- |
+| ![Patient dashboard](docs/screenshots/patient.png) | ![Decrypted lab result](docs/screenshots/record.png) |
+| **Physician dashboard** | **Pharmacy: quote, dispense once, verify** |
+| ![Physician dashboard](docs/screenshots/physician.png) | ![Pharmacy dashboard](docs/screenshots/pharmacy.png) |
 
 ## How it works
 
@@ -98,6 +108,10 @@ Any Node host works. On Vercel, add a Blob store (private) so `BLOB_READ_WRITE_T
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled `good first issue`. Report vulnerabilities privately (see [SECURITY.md](SECURITY.md)).
+
+## Roadmap
+
+See the [project roadmap](https://github.com/docspecialcare/.github/blob/main/ROADMAP.md) and the issues labelled `good first issue`.
 
 ## License
 
