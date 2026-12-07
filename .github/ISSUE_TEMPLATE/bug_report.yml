@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in the web app behaves differently from what you expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Never paste real medical data, secret keys or seed phrases.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Role (patient / physician / specialist / lab / pharmacy), demo persona or Freighter, and the clicks that lead to the bug.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser, wallet and network
+      placeholder: Chrome 140, Freighter 5.x, testnet
+  - type: input
+    id: tx
+    attributes:
+      label: Transaction hash or error text (if any)
