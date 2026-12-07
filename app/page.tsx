@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SOURCE_URL } from "@/lib/config";
+import { CONTRIBUTE_URL, PROJECT_LINKS, SOURCE_URL } from "@/lib/config";
 
 const steps = [
   { n: "1", t: "Book a physician", d: "Pick a slot and pay into escrow in XLM or USDC. No waiting room: join the video call at your time." },
@@ -34,9 +34,20 @@ export default function Home() {
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-teal-700 text-white">✚</span>
           DocSpecialCare
         </div>
-        <Link href="/app" className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">
-          Open app
-        </Link>
+        <nav className="flex items-center gap-1 sm:gap-2">
+          {PROJECT_LINKS.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              className={`rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900 ${l.label === "GitHub" ? "" : "hidden md:inline"}`}
+            >
+              {l.label}
+            </a>
+          ))}
+          <Link href="/app" className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800">
+            Open app
+          </Link>
+        </nav>
       </header>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:pt-20">
@@ -56,6 +67,9 @@ export default function Home() {
           </Link>
           <a href={SOURCE_URL} className="rounded-lg px-5 py-2.5 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
             View source
+          </a>
+          <a href={CONTRIBUTE_URL} className="rounded-lg px-5 py-2.5 text-sm font-medium text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50">
+            Contribute
           </a>
         </div>
       </section>
@@ -85,6 +99,13 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-slate-100 py-8 text-center text-xs text-slate-500">
+        <nav className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+          {PROJECT_LINKS.map((l) => (
+            <a key={l.label} href={l.href} className="text-slate-600 hover:text-slate-900">
+              {l.label}
+            </a>
+          ))}
+        </nav>
         DocSpecialCare · open source (Apache-2.0) · testnet prototype, not for real medical use
       </footer>
     </div>

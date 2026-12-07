@@ -11,7 +11,7 @@ import { PatientDashboard } from "@/components/patient";
 import { SessionProvider, useSession } from "@/components/session";
 import { useLoad } from "@/components/shared";
 import { Acc, Btn, Card, Modal, TxLink } from "@/components/ui";
-import { DEMO_PERSONAS, IS_TESTNET, NETWORK } from "@/lib/config";
+import { DEMO_PERSONAS, IS_TESTNET, NETWORK, PROJECT_LINKS } from "@/lib/config";
 import { roleName } from "@/lib/format";
 
 export default function AppPage() {
@@ -33,6 +33,13 @@ function Shell() {
             DocSpecialCare
             <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium uppercase text-amber-800">{NETWORK.name}</span>
           </Link>
+          <nav className="ml-auto hidden items-center gap-4 text-sm text-slate-500 md:flex">
+            {PROJECT_LINKS.filter((l) => l.label !== "Roadmap").map((l) => (
+              <a key={l.label} href={l.href} className="hover:text-slate-900">
+                {l.label}
+              </a>
+            ))}
+          </nav>
           {account && (
             <div className="flex items-center gap-3">
               <span className="hidden text-xs text-slate-500 sm:inline">

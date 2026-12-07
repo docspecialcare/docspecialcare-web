@@ -24,3 +24,15 @@ export const DEMO_PERSONAS: Persona[] = (() => {
 })();
 
 export const SOURCE_URL = "https://github.com/docspecialcare";
+export const DOCS_URL = "https://github.com/docspecialcare/docspecialcare-sdk/blob/main/docs/design.md";
+export const ROADMAP_URL = "https://github.com/docspecialcare/.github/blob/main/ROADMAP.md";
+export const CONTRIBUTE_URL =
+  "https://github.com/issues?q=org%3Adocspecialcare+is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22";
+
+/** Project links shown on the landing page and in the app header. */
+export const PROJECT_LINKS = [
+  { label: "How it works", href: DOCS_URL },
+  { label: "Roadmap", href: ROADMAP_URL },
+  { label: "Contribute", href: CONTRIBUTE_URL },
+  { label: "GitHub", href: SOURCE_URL },
+];
