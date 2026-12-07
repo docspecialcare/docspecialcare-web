@@ -17,7 +17,7 @@
     "test:e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
-    "@docspecialcare/sdk": "file:../docspecialcare-sdk",
+    "@docspecialcare/sdk": "git+https://github.com/docspecialcare/docspecialcare-sdk.git",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^17.5.0",
     "@vercel/blob": "^2.9.0",
@@ -38,6 +38,9 @@
     "typescript": "^5.9.3"
   },
   "allowScripts": {
-    "file:../../../docspecialcare-sdk": true
+    "git+https://github.com/docspecialcare/docspecialcare-sdk.git": true
+  },
+  "overrides": {
+    "zod": "^4.6.6"
   }
 }
