@@ -25,7 +25,9 @@ import {
 } from "@docspecialcare/sdk";
 
 const BASE = process.env.BASE_URL || "http://localhost:3000";
-const env = Object.fromEntries(
+// Persona addresses are public (NEXT_PUBLIC_*): CI passes them in the environment,
+// locally they come from .env.local.
+const env = process.env.NEXT_PUBLIC_DEMO_PERSONAS ? process.env : Object.fromEntries(
   readFileSync(".env.local", "utf8")
     .split("\n")
     .filter((l) => l.includes("="))

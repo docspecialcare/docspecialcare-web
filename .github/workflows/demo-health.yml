@@ -1,0 +1,59 @@
+name: Demo health
+
+# Weekly check of the public testnet demo. It
+#  1. extends the demo contract's (and its code's) time to live, so the demo
+#     isn't archived during quiet weeks (anyone may pay for this; a throwaway
+#     Friendbot-funded key is used, never an admin key),
+#  2. checks that the live site responds,
+#  3. runs the full patient journey (npm run test:e2e) against it, which also
+#     keeps the demo personas' on-chain entries alive.
+# A failed run emails the maintainers. Run it by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: demo-health
+
+env:
+  BASE_URL: https://docspecialcare-web.vercel.app
+  STELLAR_CLI_VERSION: 30.0.1
+  # Public persona addresses (same value as the deployment's NEXT_PUBLIC_DEMO_PERSONAS).
+  NEXT_PUBLIC_DEMO_PERSONAS: ${{ vars.DEMO_PERSONAS }}
+
+jobs:
+  check:
+    if: github.repository == 'docspecialcare/docspecialcare-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+      - run: npm ci
+
+      - name: Install stellar-cli
+        run: curl -sSL "https://github.com/stellar/stellar-cli/releases/download/v${STELLAR_CLI_VERSION}/stellar-cli-${STELLAR_CLI_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | sudo tar -xz -C /usr/local/bin stellar
+
+      - name: Extend the contract's time to live
+        run: |
+          CONTRACT=$(node -e 'import("@docspecialcare/sdk").then(m => console.log(m.TESTNET.contractId))')
+          echo "contract $CONTRACT"
+          stellar keys generate keepalive --network testnet --fund
+          stellar contract extend --network testnet --source keepalive --id "$CONTRACT" --durability persistent --ledgers-to-extend 535679
+          stellar contract fetch --network testnet --id "$CONTRACT" --out-file contract.wasm
+          stellar contract extend --network testnet --source keepalive --wasm-hash "$(sha256sum contract.wasm | cut -d' ' -f1)" --durability persistent --ledgers-to-extend 535679
+
+      - name: Live site responds
+        run: |
+          curl -fsS -o /dev/null -w "/ %{http_code}\n" "$BASE_URL/"
+          curl -fsS -o /dev/null -w "/app %{http_code}\n" "$BASE_URL/app"
+
+      - name: Full patient journey (testnet)
+        run: npm run test:e2e

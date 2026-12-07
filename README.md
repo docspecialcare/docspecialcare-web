@@ -35,8 +35,10 @@ Part of [github.com/docspecialcare](https://github.com/docspecialcare):
 browser ── Freighter signs ──▶ Soroban contract (escrow, referrals, Rx, access lists, sha-256 of each record)
    │
    └── encrypts with @docspecialcare/sdk ──▶ /api/records, /api/chat (ciphertext only)
-                                              └── checks can_access / consultation parties on-chain
+                                              └── record reads checked against can_access on-chain
 ```
+
+Requests are not yet authenticated with a wallet signature, so the server can't prove who is asking; chat history is readable by anyone who knows a consultation id (ciphertext only). Tracked in [#1](https://github.com/docspecialcare/docspecialcare-web/issues/1); see the [design doc](https://github.com/docspecialcare/docspecialcare-sdk/blob/main/docs/design.md) for the full threat model.
 
 - Every record (note, referral letter, lab order and result, prescription, upload) is sealed in the browser with a fresh key. That key is wrapped for each reader's x25519 public key, published on-chain with `set_encryption_key`.
 - The contract stores only the record id, the sha-256 of the ciphertext and who may read it. Readers check the hash before showing anything.
@@ -103,7 +105,7 @@ lib/                      config, formatting, server-side store and chain reads
 
 ## Deploying
 
-Any Node host works. On Vercel, add a Blob store (private) so `BLOB_READ_WRITE_TOKEN` is set, and leave the demo variables unset unless you want public demo personas on testnet.
+Any Node host works. Maintainers: see [docs/operations.md](docs/operations.md) for the weekly demo health check and recovering from a testnet reset. On Vercel, add a Blob store (private) so `BLOB_READ_WRITE_TOKEN` is set, and leave the demo variables unset unless you want public demo personas on testnet.
 
 ## Contributing
 
