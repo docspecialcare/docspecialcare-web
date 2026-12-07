@@ -45,7 +45,11 @@ function Shell() {
               <span className="hidden text-xs text-slate-500 sm:inline">
                 {mode === "demo" ? "Demo persona" : "Freighter"} · <Acc id={account} />
               </span>
-              <Btn variant="ghost" onClick={signOut}>
+              <Btn
+                variant="ghost"
+                onClick={signOut}
+                title="Sign out and forget this device: the cached encryption key is removed, so next time you'll sign once to unlock it again."
+              >
                 Sign out
               </Btn>
             </div>

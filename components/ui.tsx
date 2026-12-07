@@ -47,12 +47,14 @@ export function Btn({
   variant = "primary",
   disabled,
   type = "button",
+  title,
 }: {
   children: ReactNode;
   onClick?: () => unknown | Promise<unknown>;
   variant?: "primary" | "ghost" | "danger";
   disabled?: boolean;
   type?: "button" | "submit";
+  title?: string;
 }) {
   const [busy, setBusy] = useState(false);
   const styles = {
@@ -63,6 +65,7 @@ export function Btn({
   return (
     <button
       type={type}
+      title={title}
       disabled={disabled || busy}
       onClick={async () => {
         if (!onClick) return;
