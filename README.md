@@ -23,6 +23,9 @@ Part of [github.com/docspecialcare](https://github.com/docspecialcare):
 
 ## Screenshots
 
+![A 45-second walkthrough of the live demo: booking with escrow, encrypted chat, a verified record, the physician and pharmacy views](docs/demo.gif)
+
+
 | Patient dashboard | Encrypted record, verified against Stellar |
 | --- | --- |
 | ![Patient dashboard](docs/screenshots/patient.png) | ![Decrypted lab result](docs/screenshots/record.png) |
