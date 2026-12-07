@@ -196,6 +196,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       demoKeypair(address).then((kp) => begin(address, "demo", kp));
     },
     signOut: () => {
+      // Forget this device: drop the cached key so the next sign-in asks for a
+      // signature again. Demo personas derive their key from a public address,
+      // so there is nothing cached for them.
+      if (mode === "wallet" && account) localStorage.removeItem(LS_KEY(account));
       localStorage.removeItem(LS_SESSION);
       setAccount(null);
       setMode(null);
