@@ -1,3 +1,4 @@
+import { StrKey } from "@stellar/stellar-sdk";
 import { NextResponse } from "next/server";
 
 import { canAccess } from "@/lib/chain-server";
@@ -11,7 +12,9 @@ export const runtime = "nodejs";
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const account = new URL(req.url).searchParams.get("account");
-  if (!account) return NextResponse.json({ error: "account required" }, { status: 400 });
+  if (!account || !StrKey.isValidEd25519PublicKey(account)) {
+    return NextResponse.json({ error: "A valid account (G...) is required" }, { status: 400 });
+  }
   if (!SAFE_ID.test(id)) return NextResponse.json({ error: "Bad id" }, { status: 400 });
   let allowed = false;
   try {

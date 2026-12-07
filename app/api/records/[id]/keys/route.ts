@@ -1,3 +1,4 @@
+import { StrKey } from "@stellar/stellar-sdk";
 import { NextResponse } from "next/server";
 
 import { canAccess } from "@/lib/chain-server";
@@ -14,7 +15,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     account?: string;
     key?: { box?: string; nonce?: string; eph?: string };
   };
-  if (!SAFE_ID.test(id) || !account || !key?.box || !key?.nonce || !key?.eph) {
+  if (!SAFE_ID.test(id) || !account || !StrKey.isValidEd25519PublicKey(account) || !key?.box || !key?.nonce || !key?.eph) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
   const allowed = await canAccess(id, account).catch(() => false);

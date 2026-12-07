@@ -15,6 +15,8 @@ Part of [github.com/docspecialcare](https://github.com/docspecialcare):
 | [docspecialcare-sdk](https://github.com/docspecialcare/docspecialcare-sdk) | TypeScript client and browser encryption |
 | **docspecialcare-web** | This app |
 
+**Live demo (testnet):** https://docspecialcare-web.vercel.app. Pick a demo persona, or connect Freighter on testnet.
+
 > Testnet prototype. Not audited, not for real medical use.
 
 ## How it works
